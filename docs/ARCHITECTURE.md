@@ -74,12 +74,12 @@ Everything that parses or decides lives here and has tests beside it. A few exam
 - `revive`, `stopped`, `adopt` — bringing sessions back after a daemon restart
 - `autoAllow` — finds the *Allow* option in a permission prompt by name; skips password / 2FA / payment prompts
 - `voice`, `notify` — what to speak and when to notify, with rate limits
-- `office`, `dock`, `tama/*`, `gacha` — seats, character states, pet growth, coins and draws
+- `office`, `dock`, `tama/*`, `gacha` — seats, character states, the work feed that earns coins, and draws
 - `replay`, `usage`, `ctx`, `memo`, `reader`, `imeBridge` — day replay, usage limits, context %, notes, reader tabs, Korean IME input into the terminal
 
 ### `app/src/ui` — the screens
 
-Sidebar, session grid, task panel, top bar, decision inbox, review page, day replay, notes panel, and the playful views: `office/` (pixel office drawn dot-by-dot on a canvas, skins as color sets), `gacha/`, `tama/` (pet page and the always-on-top widget), `reader/`.
+Sidebar, session grid, task panel, top bar, decision inbox, review page, day replay, notes panel, and the playful views: `office/` (pixel office drawn dot-by-dot on a canvas, skins as color sets), `gacha/`, `tama/` (character pixel sprites), `reader/`.
 
 ### `app/src-tauri/src` — Rust
 
@@ -111,7 +111,7 @@ Rule of thumb: Rust runs things and returns raw output; TypeScript in `domain/` 
 | `auto-allow.jsonl` | app | task panel, replay |
 | `ctx/<session>.json`, `statusline.json` | Claude Code status-line hook | context meter, usage |
 | `lessons/<project>.md` | `scripts/task lesson` | attached to the next delegation to that project |
-| `tama.json`, `gacha.json` | app | pet, gacha |
+| `tama.json`, `gacha.json` | app | work time for coins (file name from the old pet), gacha |
 | `reader.json`, `voice.json`, `theme` | app | app |
 | `notify.log`, `review.log` | app | you, when debugging |
 
