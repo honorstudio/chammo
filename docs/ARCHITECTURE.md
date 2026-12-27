@@ -41,6 +41,15 @@ The same thing in one line: **you → chief of staff → background sessions →
 
 | What | How |
 |---|---|
+| Start a session | the app's launcher runs `claude -p --input-format stream-json --output-format stream-json --dangerously-skip-permissions` in the project folder (Claude chief of staff and work sessions) |
+| Talk and show | JSON lines in both directions; the app draws them as the chat view |
+| What it is doing | the same stream; the launcher also keeps it as a journal in the app's data folder |
+| Revive after restart | the same command with `--resume <sessionId>` |
+
+Classic sessions only (Settings "Classic work sessions", a scheduled run started while the app was closed, or Windows when the app pipe does not respond):
+
+| What | How |
+|---|---|
 | Start a session | `claude --bg --dangerously-skip-permissions -n <name> "<first prompt>"` in the project folder |
 | List and state | `claude agents --json` every few seconds |
 | Show and type | `claude attach <id>` inside a pseudo-terminal (`portable-pty`), streamed to xterm.js |

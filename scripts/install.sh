@@ -20,15 +20,26 @@ DEST="$DEST_DIR/$APP_NAME"
 YES=0
 
 # ── 말하기: 시스템 언어가 한국어면 한국어로 ─────────────────────────
-# LANG 이 정해져 있으면 그것, 비었거나 C 면 macOS 지역 설정(AppleLocale)
+# 지역(LANG, 비었거나 C 면 macOS AppleLocale)과 선호 언어 순서(AppleLanguages)를 같이 본다 — 앱의 첫 화면 언어(config.rs lang_from_system)와 같은 규칙:
+# 맨 앞이 한국어면 한국어 · 한국어가 뒤에 있으면(영어를 일부러 앞에 둠) 영어 · 목록에 없고 지역이 KR(en_KR, 한국 맥의 기본 영어 화면)이면 한국어
+korean_screen() { # $1 = 지역  $2 = 선호 언어 글(없을 수 있다)
+  local words first later
+  words=$(printf '%s' "$2" | tr -cs 'A-Za-z0-9_-' '\n' | sed '/^$/d')
+  first=$(printf '%s\n' "$words" | head -1)
+  later=$(printf '%s\n' "$words" | sed 1d | grep -ci '^ko\(-\|_\|$\)' || true)
+  case "$first" in [Kk][Oo]|[Kk][Oo][-_]*) return 0 ;; esac
+  [ "${later:-0}" -gt 0 ] && return 1
+  case "$1" in [Kk][Oo]*|*_KR*|*-KR*) return 0 ;; esac
+  return 1
+}
+LOC="${LANG:-}"
+PREFS=""
+if command -v defaults >/dev/null 2>&1; then
+  case "$LOC" in ""|C|C.*|POSIX) LOC="$(defaults read -g AppleLocale 2>/dev/null || true)" ;; esac
+  PREFS="$(defaults read -g AppleLanguages 2>/dev/null || true)"
+fi
 KO=0
-case "${LANG:-}" in
-  ko*) KO=1 ;;
-  ""|C|C.*|POSIX)
-    if command -v defaults >/dev/null 2>&1; then
-      case "$(defaults read -g AppleLocale 2>/dev/null || true)" in ko*) KO=1 ;; esac
-    fi ;;
-esac
+if korean_screen "$LOC" "$PREFS"; then KO=1; fi
 msg() { if [ "$KO" = 1 ]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
 step() { printf '\n\033[1m==> %s\033[0m\n' "$(msg "$1" "$2")"; }
 info() { printf '    %s\n' "$(msg "$1" "$2")"; }
