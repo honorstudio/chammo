@@ -1,6 +1,6 @@
 # Architecture
 
-Chammo is a thin desktop shell around Claude Code. It never talks to a model itself: it starts, watches and shows Claude Code sessions, and reads the small files that those sessions and a few helper scripts write.
+Chammo is a desktop app that runs AI agent command-line tools on your own computer: Claude Code, OpenAI's codex for GPT, and Google's Antigravity CLI (agy) for Gemini. It starts these tools, shows their conversations, and reads the small files that sessions and a few helper scripts write. The picture below shows the setup with Claude.
 
 ## Picture
 
